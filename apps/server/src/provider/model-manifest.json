@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T21:00:00Z",
+  "updatedAt": "2026-12-21T19:30:00Z",
   "compatibility": [
     {
       "driver": "codex",
@@ -124,13 +124,14 @@
   ],
   "currentModels": {
     "codex": [
-      "gpt-6-astra",
-      "gpt-6.1-sol",
+      "gpt-6.3-astra",
+      "gpt-6.2-sol",
+      "gpt-6.1-terra",
       "gpt-6-luna",
       "gpt-daybreak-blue-latest",
       "gpt-daybreak-red-latest"
     ],
-    "claudeAgent": ["claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"],
+    "claudeAgent": ["claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"],
     "antigravity": [
       "gemini-4-carbon",
       "gemini-4-argon",
@@ -142,25 +143,35 @@
   },
   "providers": {
     "codex": {
+      "defaults": { "chat": "gpt-6.3-astra" },
       "profiles": {},
       "models": [
         {
-          "slug": "gpt-6.1-sol",
-          "name": "GPT-6.1 Sol",
+          "slug": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
           "status": "current",
-          "adapter": { "codex": { "minVersion": "0.153.0" } }
+          "adapter": { "codex": { "minVersion": "0.177.3" } }
         },
-        {
-          "slug": "gpt-6-astra",
-          "name": "GPT-6 Astra",
-          "status": "current",
-          "adapter": { "codex": { "minVersion": "0.153.0" } }
-        },
+        { "slug": "gpt-6.2-sol", "name": "GPT-6.2 Sol", "status": "current" },
+        { "slug": "gpt-6.1-terra", "name": "GPT-6.1 Terra", "status": "current" },
         {
           "slug": "gpt-6-luna",
           "name": "GPT-6 Luna",
           "status": "current",
           "adapter": { "codex": { "minVersion": "0.155.0" } }
+        },
+        { "slug": "gpt-6.2-astra", "name": "GPT-6.2 Astra", "status": "legacy" },
+        {
+          "slug": "gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "status": "legacy",
+          "adapter": { "codex": { "minVersion": "0.153.0" } }
+        },
+        {
+          "slug": "gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "status": "legacy",
+          "adapter": { "codex": { "minVersion": "0.153.0" } }
         },
         { "slug": "gpt-6-sol", "name": "GPT-6 Sol", "status": "legacy" },
         { "slug": "gpt-5.6-sol", "name": "GPT-5.6 Sol", "status": "legacy" },
@@ -172,9 +183,7 @@
       ]
     },
     "claudeAgent": {
-      "defaults": {
-        "chat": "claude-opus-5-5"
-      },
+      "defaults": { "chat": "claude-opus-5-6" },
       "profiles": {
         "fable-5-2": {
           "capabilities": {
@@ -184,52 +193,26 @@
                 "label": "Reasoning",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "low",
-                    "label": "Low"
-                  },
-                  {
-                    "id": "medium",
-                    "label": "Medium",
-                    "isDefault": true
-                  },
-                  {
-                    "id": "high",
-                    "label": "High"
-                  },
-                  {
-                    "id": "xhigh",
-                    "label": "Extra High"
-                  },
-                  {
-                    "id": "max",
-                    "label": "Max"
-                  },
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium", "isDefault": true },
+                  { "id": "high", "label": "High" },
+                  { "id": "xhigh", "label": "Extra High" },
+                  { "id": "max", "label": "Max" },
                   {
                     "id": "ultracode",
                     "label": "Ultracode",
                     "description": "xhigh effort plus multi-agent workflow orchestration"
                   },
-                  {
-                    "id": "ultrathink",
-                    "label": "Ultrathink"
-                  }
+                  { "id": "ultrathink", "label": "Ultrathink" }
                 ],
                 "promptInjectedValues": ["ultrathink"]
               },
-              {
-                "id": "fastMode",
-                "label": "Fast Mode",
-                "type": "boolean"
-              }
+              { "id": "fastMode", "label": "Fast Mode", "type": "boolean" }
             ]
           },
           "adapter": {
             "claudeCode": {
-              "effortMap": {
-                "ultracode": "xhigh",
-                "ultrathink": null
-              },
+              "effortMap": { "ultracode": "xhigh", "ultrathink": null },
               "fixedContextWindowTokens": 1000000
             }
           }
@@ -242,36 +225,17 @@
                 "label": "Reasoning",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "low",
-                    "label": "Low"
-                  },
-                  {
-                    "id": "medium",
-                    "label": "Medium",
-                    "isDefault": true
-                  },
-                  {
-                    "id": "high",
-                    "label": "High"
-                  },
-                  {
-                    "id": "xhigh",
-                    "label": "Extra High"
-                  },
-                  {
-                    "id": "max",
-                    "label": "Max"
-                  },
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium", "isDefault": true },
+                  { "id": "high", "label": "High" },
+                  { "id": "xhigh", "label": "Extra High" },
+                  { "id": "max", "label": "Max" },
                   {
                     "id": "ultracode",
                     "label": "Ultracode",
                     "description": "xhigh effort plus multi-agent workflow orchestration"
                   },
-                  {
-                    "id": "ultrathink",
-                    "label": "Ultrathink"
-                  }
+                  { "id": "ultrathink", "label": "Ultrathink" }
                 ],
                 "promptInjectedValues": ["ultrathink"]
               }
@@ -279,10 +243,69 @@
           },
           "adapter": {
             "claudeCode": {
-              "effortMap": {
-                "ultracode": "xhigh",
-                "ultrathink": null
-              },
+              "effortMap": { "ultracode": "xhigh", "ultrathink": null },
+              "fixedContextWindowTokens": 1000000
+            }
+          }
+        },
+        "opus-5-6": {
+          "capabilities": {
+            "optionDescriptors": [
+              {
+                "id": "effort",
+                "label": "Reasoning",
+                "type": "select",
+                "options": [
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium", "isDefault": true },
+                  { "id": "high", "label": "High" },
+                  { "id": "xhigh", "label": "Extra High" },
+                  { "id": "max", "label": "Max" },
+                  {
+                    "id": "ultracode",
+                    "label": "Ultracode",
+                    "description": "xhigh effort plus multi-agent workflow orchestration"
+                  },
+                  { "id": "ultrathink", "label": "Ultrathink" }
+                ],
+                "promptInjectedValues": ["ultrathink"]
+              }
+            ]
+          },
+          "adapter": {
+            "claudeCode": {
+              "effortMap": { "ultracode": "xhigh", "ultrathink": null },
+              "fixedContextWindowTokens": 1000000
+            }
+          }
+        },
+        "sonnet-5-6": {
+          "capabilities": {
+            "optionDescriptors": [
+              {
+                "id": "effort",
+                "label": "Reasoning",
+                "type": "select",
+                "options": [
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium", "isDefault": true },
+                  { "id": "high", "label": "High" },
+                  { "id": "xhigh", "label": "Extra High" },
+                  { "id": "max", "label": "Max" },
+                  {
+                    "id": "ultracode",
+                    "label": "Ultracode",
+                    "description": "xhigh effort plus multi-agent workflow orchestration"
+                  },
+                  { "id": "ultrathink", "label": "Ultrathink" }
+                ],
+                "promptInjectedValues": ["ultrathink"]
+              }
+            ]
+          },
+          "adapter": {
+            "claudeCode": {
+              "effortMap": { "ultracode": "xhigh", "ultrathink": null },
               "fixedContextWindowTokens": 1000000
             }
           }
@@ -327,52 +350,26 @@
                 "label": "Reasoning",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "low",
-                    "label": "Low"
-                  },
-                  {
-                    "id": "medium",
-                    "label": "Medium"
-                  },
-                  {
-                    "id": "high",
-                    "label": "High",
-                    "isDefault": true
-                  },
-                  {
-                    "id": "xhigh",
-                    "label": "Extra High"
-                  },
-                  {
-                    "id": "max",
-                    "label": "Max"
-                  },
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium" },
+                  { "id": "high", "label": "High", "isDefault": true },
+                  { "id": "xhigh", "label": "Extra High" },
+                  { "id": "max", "label": "Max" },
                   {
                     "id": "ultracode",
                     "label": "Ultracode",
                     "description": "xhigh effort plus multi-agent workflow orchestration"
                   },
-                  {
-                    "id": "ultrathink",
-                    "label": "Ultrathink"
-                  }
+                  { "id": "ultrathink", "label": "Ultrathink" }
                 ],
                 "promptInjectedValues": ["ultrathink"]
               },
-              {
-                "id": "fastMode",
-                "label": "Fast Mode",
-                "type": "boolean"
-              }
+              { "id": "fastMode", "label": "Fast Mode", "type": "boolean" }
             ]
           },
           "adapter": {
             "claudeCode": {
-              "effortMap": {
-                "ultracode": "xhigh",
-                "ultrathink": null
-              },
+              "effortMap": { "ultracode": "xhigh", "ultrathink": null },
               "fixedContextWindowTokens": 1000000
             }
           }
@@ -385,52 +382,26 @@
                 "label": "Reasoning",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "low",
-                    "label": "Low"
-                  },
-                  {
-                    "id": "medium",
-                    "label": "Medium"
-                  },
-                  {
-                    "id": "high",
-                    "label": "High",
-                    "isDefault": true
-                  },
-                  {
-                    "id": "xhigh",
-                    "label": "Extra High"
-                  },
-                  {
-                    "id": "max",
-                    "label": "Max"
-                  },
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium" },
+                  { "id": "high", "label": "High", "isDefault": true },
+                  { "id": "xhigh", "label": "Extra High" },
+                  { "id": "max", "label": "Max" },
                   {
                     "id": "ultracode",
                     "label": "Ultracode",
                     "description": "xhigh effort plus multi-agent workflow orchestration"
                   },
-                  {
-                    "id": "ultrathink",
-                    "label": "Ultrathink"
-                  }
+                  { "id": "ultrathink", "label": "Ultrathink" }
                 ],
                 "promptInjectedValues": ["ultrathink"]
               },
-              {
-                "id": "fastMode",
-                "label": "Fast Mode",
-                "type": "boolean"
-              }
+              { "id": "fastMode", "label": "Fast Mode", "type": "boolean" }
             ]
           },
           "adapter": {
             "claudeCode": {
-              "effortMap": {
-                "ultracode": "xhigh",
-                "ultrathink": null
-              },
+              "effortMap": { "ultracode": "xhigh", "ultrathink": null },
               "fixedContextWindowTokens": 1000000
             }
           }
@@ -443,47 +414,21 @@
                 "label": "Reasoning",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "low",
-                    "label": "Low"
-                  },
-                  {
-                    "id": "medium",
-                    "label": "Medium"
-                  },
-                  {
-                    "id": "high",
-                    "label": "High"
-                  },
-                  {
-                    "id": "xhigh",
-                    "label": "Extra High",
-                    "isDefault": true
-                  },
-                  {
-                    "id": "max",
-                    "label": "Max"
-                  },
-                  {
-                    "id": "ultrathink",
-                    "label": "Ultrathink"
-                  }
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium" },
+                  { "id": "high", "label": "High" },
+                  { "id": "xhigh", "label": "Extra High", "isDefault": true },
+                  { "id": "max", "label": "Max" },
+                  { "id": "ultrathink", "label": "Ultrathink" }
                 ],
                 "promptInjectedValues": ["ultrathink"]
               },
-              {
-                "id": "fastMode",
-                "label": "Fast Mode",
-                "type": "boolean"
-              }
+              { "id": "fastMode", "label": "Fast Mode", "type": "boolean" }
             ]
           },
           "adapter": {
             "claudeCode": {
-              "effortMap": {
-                "xhigh": "max",
-                "ultrathink": null
-              },
+              "effortMap": { "xhigh": "max", "ultrathink": null },
               "fixedContextWindowTokens": 1000000
             }
           }
@@ -496,67 +441,31 @@
                 "label": "Reasoning",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "low",
-                    "label": "Low"
-                  },
-                  {
-                    "id": "medium",
-                    "label": "Medium"
-                  },
-                  {
-                    "id": "high",
-                    "label": "High",
-                    "isDefault": true
-                  },
-                  {
-                    "id": "max",
-                    "label": "Max"
-                  },
-                  {
-                    "id": "ultrathink",
-                    "label": "Ultrathink"
-                  }
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium" },
+                  { "id": "high", "label": "High", "isDefault": true },
+                  { "id": "max", "label": "Max" },
+                  { "id": "ultrathink", "label": "Ultrathink" }
                 ],
                 "promptInjectedValues": ["ultrathink"]
               },
-              {
-                "id": "fastMode",
-                "label": "Fast Mode",
-                "type": "boolean"
-              },
+              { "id": "fastMode", "label": "Fast Mode", "type": "boolean" },
               {
                 "id": "contextWindow",
                 "label": "Context Window",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "200k",
-                    "label": "200k"
-                  },
-                  {
-                    "id": "1m",
-                    "label": "1M",
-                    "isDefault": true
-                  }
+                  { "id": "200k", "label": "200k" },
+                  { "id": "1m", "label": "1M", "isDefault": true }
                 ]
               }
             ]
           },
           "adapter": {
             "claudeCode": {
-              "effortMap": {
-                "ultrathink": null
-              },
-              "modelSuffixes": {
-                "contextWindow": {
-                  "1m": "[1m]"
-                }
-              },
-              "contextWindowTokens": {
-                "200k": 200000,
-                "1m": 1000000
-              }
+              "effortMap": { "ultrathink": null },
+              "modelSuffixes": { "contextWindow": { "1m": "[1m]" } },
+              "contextWindowTokens": { "200k": 200000, "1m": 1000000 }
             }
           }
         },
@@ -568,35 +477,16 @@
                 "label": "Reasoning",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "low",
-                    "label": "Low"
-                  },
-                  {
-                    "id": "medium",
-                    "label": "Medium"
-                  },
-                  {
-                    "id": "high",
-                    "label": "High",
-                    "isDefault": true
-                  },
-                  {
-                    "id": "max",
-                    "label": "Max"
-                  }
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium" },
+                  { "id": "high", "label": "High", "isDefault": true },
+                  { "id": "max", "label": "Max" }
                 ]
               },
-              {
-                "id": "fastMode",
-                "label": "Fast Mode",
-                "type": "boolean"
-              }
+              { "id": "fastMode", "label": "Fast Mode", "type": "boolean" }
             ]
           },
-          "adapter": {
-            "claudeCode": { "fixedContextWindowTokens": 200000 }
-          }
+          "adapter": { "claudeCode": { "fixedContextWindowTokens": 200000 } }
         },
         "sonnet-5": {
           "capabilities": {
@@ -606,31 +496,12 @@
                 "label": "Reasoning",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "low",
-                    "label": "Low"
-                  },
-                  {
-                    "id": "medium",
-                    "label": "Medium"
-                  },
-                  {
-                    "id": "high",
-                    "label": "High",
-                    "isDefault": true
-                  },
-                  {
-                    "id": "xhigh",
-                    "label": "Extra High"
-                  },
-                  {
-                    "id": "max",
-                    "label": "Max"
-                  },
-                  {
-                    "id": "ultrathink",
-                    "label": "Ultrathink"
-                  }
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium" },
+                  { "id": "high", "label": "High", "isDefault": true },
+                  { "id": "xhigh", "label": "Extra High" },
+                  { "id": "max", "label": "Max" },
+                  { "id": "ultrathink", "label": "Ultrathink" }
                 ],
                 "promptInjectedValues": ["ultrathink"]
               }
@@ -638,9 +509,7 @@
           },
           "adapter": {
             "claudeCode": {
-              "effortMap": {
-                "ultrathink": null
-              },
+              "effortMap": { "ultrathink": null },
               "fixedContextWindowTokens": 1000000
             }
           }
@@ -653,36 +522,17 @@
                 "label": "Reasoning",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "low",
-                    "label": "Low"
-                  },
-                  {
-                    "id": "medium",
-                    "label": "Medium"
-                  },
-                  {
-                    "id": "high",
-                    "label": "High",
-                    "isDefault": true
-                  },
-                  {
-                    "id": "xhigh",
-                    "label": "Extra High"
-                  },
-                  {
-                    "id": "max",
-                    "label": "Max"
-                  },
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium" },
+                  { "id": "high", "label": "High", "isDefault": true },
+                  { "id": "xhigh", "label": "Extra High" },
+                  { "id": "max", "label": "Max" },
                   {
                     "id": "ultracode",
                     "label": "Ultracode",
                     "description": "xhigh effort plus multi-agent workflow orchestration"
                   },
-                  {
-                    "id": "ultrathink",
-                    "label": "Ultrathink"
-                  }
+                  { "id": "ultrathink", "label": "Ultrathink" }
                 ],
                 "promptInjectedValues": ["ultrathink"]
               }
@@ -703,27 +553,11 @@
                 "label": "Reasoning",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "low",
-                    "label": "Low"
-                  },
-                  {
-                    "id": "medium",
-                    "label": "Medium"
-                  },
-                  {
-                    "id": "high",
-                    "label": "High",
-                    "isDefault": true
-                  },
-                  {
-                    "id": "max",
-                    "label": "Max"
-                  },
-                  {
-                    "id": "ultrathink",
-                    "label": "Ultrathink"
-                  }
+                  { "id": "low", "label": "Low" },
+                  { "id": "medium", "label": "Medium" },
+                  { "id": "high", "label": "High", "isDefault": true },
+                  { "id": "max", "label": "Max" },
+                  { "id": "ultrathink", "label": "Ultrathink" }
                 ],
                 "promptInjectedValues": ["ultrathink"]
               },
@@ -732,34 +566,17 @@
                 "label": "Context Window",
                 "type": "select",
                 "options": [
-                  {
-                    "id": "200k",
-                    "label": "200k",
-                    "isDefault": true
-                  },
-                  {
-                    "id": "1m",
-                    "label": "1M"
-                  }
+                  { "id": "200k", "label": "200k", "isDefault": true },
+                  { "id": "1m", "label": "1M" }
                 ]
               }
             ]
           },
           "adapter": {
             "claudeCode": {
-              "effortMap": {
-                "max": "high",
-                "ultrathink": null
-              },
-              "modelSuffixes": {
-                "contextWindow": {
-                  "1m": "[1m]"
-                }
-              },
-              "contextWindowTokens": {
-                "200k": 200000,
-                "1m": 1000000
-              }
+              "effortMap": { "max": "high", "ultrathink": null },
+              "modelSuffixes": { "contextWindow": { "1m": "[1m]" } },
+              "contextWindowTokens": { "200k": 200000, "1m": 1000000 }
             }
           }
         },
@@ -797,24 +614,31 @@
         "haiku-4-5": {
           "capabilities": {
             "optionDescriptors": [
-              {
-                "id": "thinking",
-                "label": "Thinking",
-                "type": "boolean",
-                "currentValue": true
-              }
+              { "id": "thinking", "label": "Thinking", "type": "boolean", "currentValue": true }
             ]
           },
-          "adapter": {
-            "claudeCode": { "fixedContextWindowTokens": 200000 }
-          }
+          "adapter": { "claudeCode": { "fixedContextWindowTokens": 200000 } }
         }
       },
       "models": [
         {
+          "slug": "claude-opus-5-6",
+          "name": "Claude Opus 5.6",
+          "aliases": ["opus", "opus-5.6", "claude-opus-5.6"],
+          "status": "current",
+          "profile": "opus-5-6"
+        },
+        {
+          "slug": "claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6",
+          "aliases": ["sonnet", "sonnet-5.6", "claude-sonnet-5.6"],
+          "status": "current",
+          "profile": "sonnet-5-6"
+        },
+        {
           "slug": "claude-opus-5-5",
           "name": "Claude Opus 5.5",
-          "aliases": ["opus", "opus-5.5", "claude-opus-5.5"],
+          "aliases": ["opus-5.5", "claude-opus-5.5"],
           "status": "current",
           "profile": "opus-5-5",
           "adapter": { "claudeCode": { "minVersion": "2.1.280" } }
@@ -822,7 +646,7 @@
         {
           "slug": "claude-sonnet-5-5",
           "name": "Claude Sonnet 5.5",
-          "aliases": ["sonnet", "sonnet-5.5", "claude-sonnet-5.5"],
+          "aliases": ["sonnet-5.5", "claude-sonnet-5.5"],
           "status": "current",
           "profile": "sonnet-5-5",
           "adapter": { "claudeCode": { "minVersion": "2.1.284" } }
@@ -841,22 +665,14 @@
           "aliases": ["fable-5.1", "claude-fable-5.1"],
           "status": "legacy",
           "profile": "fable-5",
-          "adapter": {
-            "claudeCode": {
-              "minVersion": "2.1.257"
-            }
-          }
+          "adapter": { "claudeCode": { "minVersion": "2.1.257" } }
         },
         {
           "slug": "claude-fable-5",
           "name": "Claude Fable 5",
           "status": "legacy",
           "profile": "fable-5",
-          "adapter": {
-            "claudeCode": {
-              "minVersion": "2.1.169"
-            }
-          }
+          "adapter": { "claudeCode": { "minVersion": "2.1.169" } }
         },
         {
           "slug": "claude-opus-5",
@@ -864,11 +680,7 @@
           "aliases": ["opus-5", "claude-opus-5.0", "claude-opus-5-0"],
           "status": "legacy",
           "profile": "opus-5",
-          "adapter": {
-            "claudeCode": {
-              "minVersion": "2.1.219"
-            }
-          }
+          "adapter": { "claudeCode": { "minVersion": "2.1.219" } }
         },
         {
           "slug": "claude-opus-4-8",
@@ -876,11 +688,7 @@
           "aliases": ["opus-4.8", "claude-opus-4.8"],
           "status": "legacy",
           "profile": "opus-4-8",
-          "adapter": {
-            "claudeCode": {
-              "minVersion": "2.1.154"
-            }
-          }
+          "adapter": { "claudeCode": { "minVersion": "2.1.154" } }
         },
         {
           "slug": "claude-opus-4-7",
@@ -888,11 +696,7 @@
           "aliases": ["opus-4.7", "claude-opus-4.7"],
           "status": "legacy",
           "profile": "opus-4-7",
-          "adapter": {
-            "claudeCode": {
-              "minVersion": "2.1.111"
-            }
-          }
+          "adapter": { "claudeCode": { "minVersion": "2.1.111" } }
         },
         {
           "slug": "claude-opus-4-6",
@@ -940,9 +744,7 @@
       ]
     },
     "antigravity": {
-      "defaults": {
-        "chat": "gemini-3.8-flash-high"
-      },
+      "defaults": { "chat": "gemini-3.8-flash-high" },
       "profiles": {},
       "models": [
         {
@@ -953,21 +755,13 @@
         },
         { "slug": "gemini-4-argon", "name": "Gemini 4 Argon", "status": "current" },
         { "slug": "gemini-3.8-flash", "name": "Gemini 3.8 Flash", "status": "current" },
-        {
-          "slug": "gemini-3.8-flash-high",
-          "name": "Gemini 3.8 Flash (High)",
-          "status": "current"
-        },
+        { "slug": "gemini-3.8-flash-high", "name": "Gemini 3.8 Flash (High)", "status": "current" },
         {
           "slug": "gemini-3.8-flash-medium",
           "name": "Gemini 3.8 Flash (Medium)",
           "status": "current"
         },
-        {
-          "slug": "gemini-3.8-flash-low",
-          "name": "Gemini 3.8 Flash (Low)",
-          "status": "current"
-        },
+        { "slug": "gemini-3.8-flash-low", "name": "Gemini 3.8 Flash (Low)", "status": "current" },
         { "slug": "gemini-3.7-flash-high", "name": "Gemini 3.7 Flash (High)", "status": "legacy" },
         {
           "slug": "gemini-3.7-flash-medium",

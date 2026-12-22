@@ -1,0 +1,61 @@
+name: Sync model manifest
+
+# Copies upstream's model manifest into this fork's main once a day. Nothing is
+# pushed unless upstream has a newer release date and different models.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-model-manifest
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync model manifest
+    if: github.repository == 'srlokao/t3code'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      # The steps below run dependency scripts; they get no token.
+      - name: Drop checkout credentials
+        uses: ./.github/actions/drop-checkout-credentials
+
+      - name: Setup Vite+
+        uses: ./.github/actions/setup-ci-deps
+
+      - name: Sync model manifest from upstream
+        run: node scripts/sync-model-manifest.ts
+
+      - name: Format model manifest
+        run: vp fmt apps/server/src/provider/model-manifest.json
+
+      # The only step with a token. A rejected push fails the job, and the next scheduled run retries.
+      - name: Commit and push model manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- apps/server/src/provider/model-manifest.json; then
+            echo "Model manifest is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/server/src/provider/model-manifest.json
+          git commit --no-verify -m "chore(models): sync model manifest from upstream"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/main
